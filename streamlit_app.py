@@ -104,7 +104,7 @@ st.title("Custom Quote Portal")
 st.subheader("1. Quote Parameters")
 c1, c2 = st.columns([1, 1])
 with c1: ink_colors = st.number_input("Total Ink Colors", min_value=1, value=1)
-with c2: tier_override = st.selectbox("Tier Override", ["Auto-Calculate", "12-24", "25-49", "50-99", "100-249", "250-499", "500-999", "1000+"])
+with c2: tier_override = st.selectbox("Bulk Pricing Bracket", ["Auto-Calculate", "12-24", "25-49", "50-99", "100-249", "250-499", "500-999", "1000+"])
 
 st.divider()
 
