@@ -4,7 +4,7 @@ from requests.auth import HTTPBasicAuth
 import uuid 
 import streamlit.components.v1 as components
 
-# --- 1. THE MATH ENGINE (Identical) ---
+# --- 1. THE MATH ENGINE ---
 def get_tier_data(qty, override="Auto-Calculate"):
     tiers = {
         "12-24": {"markup": 2.0, "p_chg": 1.25, "setup": 60.0, "div": 12, "lbl": "12-24"},
@@ -24,7 +24,7 @@ def get_tier_data(qty, override="Auto-Calculate"):
     elif 500 <= qty < 1000: return tiers["500-999"]
     else: return tiers["1000+"]
 
-# --- 2. S&S API (Identical) ---
+# --- 2. S&S API ---
 @st.cache_data(show_spinner=False)
 def get_ss_catalog(sku):
     sku = str(sku).strip()
@@ -51,7 +51,7 @@ def get_ss_catalog(sku):
     except: pass
     return {}
 
-# --- 3. STATE MANAGEMENT (Identical) ---
+# --- 3. STATE MANAGEMENT ---
 if "order_list" not in st.session_state:
     st.session_state.order_list = [str(uuid.uuid4())]
 if "scroll_to" not in st.session_state:
@@ -75,11 +75,9 @@ def handle_del(target_id):
 # --- 4. THE APP ---
 st.set_page_config(page_title="Apparel Quote Tool", layout="wide")
 
-# Forced centering and max-width logic
 st.markdown(
     """
     <style>
-    /* Centers the main container and forces margins */
     .block-container {
         max-width: 900px !important;
         padding-top: 2rem;
@@ -88,8 +86,6 @@ st.markdown(
         margin-right: auto !important;
         display: block !important;
     }
-    
-    /* Removes extra padding that sometimes offsets the center */
     section.main > div {
         display: flex;
         justify-content: center;
@@ -174,13 +170,13 @@ for i, uid in enumerate(st.session_state.order_list):
                 st.write("---")
                 calc_l, calc_r = st.columns([2, 1])
                 with calc_r:
-                    final_p = st.number_input("Unit Price", format="%.2f", value=suggested_avg, key=f"final_{uid}_{global_qty}")
+                    final_p = st.number_input("Unit Price", format="%.2f", value=suggested_avg, key=f"final_{uid}_{suggested_avg:.4f}")
                     total = f_qty * final_p
                     st.write(f"### Folder Total: **${total:,.2f}**")
                     grand_subtotal += total
     st.divider()
 
-if st.button("➕ Add Garment", type="primary"):
+if st.button("➕ Add Garment", type="primary", key="main_add_garment_btn"):
     st.session_state.order_list.append(str(uuid.uuid4()))
     st.rerun()
 
